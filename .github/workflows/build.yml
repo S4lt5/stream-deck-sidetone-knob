@@ -1,0 +1,30 @@
+name: Build Stream Deck plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build installer
+        shell: powershell
+        run: .\build.ps1
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: stream-deck-sidetone-knob
+          path: dist/com.galligan.sidetone.streamDeckPlugin
+          if-no-files-found: error

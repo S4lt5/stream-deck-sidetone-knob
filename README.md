@@ -20,6 +20,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 Open the generated installer in `dist\` and drag **Sidetone → Maxwell Sidetone** or **Sidetone → ASTRO A50 Sidetone (USB)** onto a dial in Stream Deck. Each detent adjusts Maxwell sidetone by about five percentage points or ASTRO sidetone by one hardware step. Rebuilding over an existing installer requires `-Force`.
 
+## GitHub Actions builds
+
+The **Build Stream Deck plugin** workflow runs on pushes and pull requests targeting `main`, and can also be run manually from the **Actions** tab. Open a successful run, download the **stream-deck-sidetone-knob** artifact, extract it, and open the `.streamDeckPlugin` file.
+
+
 ## Test the headset directly
 
 ```powershell
