@@ -1,0 +1,41 @@
+name: Cut Stream Deck release
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: stream-deck-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Build installer
+        shell: powershell
+        run: .\build.ps1
+
+      - name: Create draft release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $manifest = Get-Content -Raw 'plugin/com.galligan.sidetone.sdPlugin/manifest.json' | ConvertFrom-Json
+          $version = $manifest.Version
+          if ($version -notmatch '^\d+\.\d+\.\d+\.\d+$') {
+              throw "Expected a four-part plugin version, got '$version'."
+          }
+          $tag = "v$version"
+          git show-ref --verify --quiet "refs/tags/$tag"
+          if ($LASTEXITCODE -eq 0) { throw "Tag $tag already exists. Bump the plugin version before cutting a new release." }
+          if ($LASTEXITCODE -ne 1) { throw "Could not check tag $tag." }
+          gh release create $tag 'dist/com.galligan.sidetone.streamDeckPlugin' --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title $tag --generate-notes --draft
+          if ($LASTEXITCODE -ne 0) { throw "Could not create draft release $tag." }
