@@ -1,0 +1,46 @@
+{
+  "UUID": "com.galligan.sidetone",
+  "Name": "Sidetone",
+  "Description": "Control Maxwell sidetone from a Stream Deck dial.",
+  "Author": "Matthew Galligan",
+  "Version": "1.0.3.0",
+  "SDKVersion": 2,
+  "CodePath": "plugin.js",
+  "Icon": "images/icon",
+  "Category": "Sidetone",
+  "CategoryIcon": "images/icon",
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  },
+  "Actions": [
+    {
+      "UUID": "com.galligan.sidetone.maxwell",
+      "Name": "Maxwell Sidetone",
+      "Icon": "images/icon",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Tooltip": "Adjust Maxwell sidetone and show its current level.",
+      "States": [
+        {
+          "Image": "images/icon"
+        }
+      ],
+      "Encoder": {
+        "layout": "centered.json",
+        "TriggerDescription": {
+          "Rotate": "Adjust sidetone"
+        }
+      }
+    }
+  ]
+}

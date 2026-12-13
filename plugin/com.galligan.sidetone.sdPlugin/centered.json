@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "maxwell-centered",
+  "items": [
+    {
+      "key": "title",
+      "type": "text",
+      "rect": [
+        4,
+        9,
+        192,
+        24
+      ],
+      "value": "Maxwell Sidetone",
+      "alignment": "center",
+      "font": {
+        "size": 17,
+        "weight": 600
+      }
+    },
+    {
+      "key": "value",
+      "type": "text",
+      "rect": [
+        4,
+        34,
+        192,
+        35
+      ],
+      "value": "--",
+      "alignment": "center",
+      "font": {
+        "size": 29,
+        "weight": 700
+      }
+    },
+    {
+      "key": "indicator",
+      "type": "bar",
+      "rect": [
+        26,
+        75,
+        148,
+        12
+      ],
+      "value": 0,
+      "subtype": 4,
+      "border_w": 0
+    }
+  ]
+}
