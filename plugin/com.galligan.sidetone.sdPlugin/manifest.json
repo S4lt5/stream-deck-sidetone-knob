@@ -1,14 +1,14 @@
 {
   "UUID": "com.galligan.sidetone",
   "Name": "Sidetone",
-  "Description": "Control Maxwell sidetone from a Stream Deck dial.",
+  "Description": "Control Maxwell and ASTRO A50 Gen 5 sidetone from a Stream Deck dial.",
   "Author": "Matthew Galligan",
-  "Version": "1.0.3.0",
+  "Version": "1.2.4.0",
   "SDKVersion": 2,
   "CodePath": "plugin.js",
-  "Icon": "images/icon",
+  "Icon": "images/headset",
   "Category": "Sidetone",
-  "CategoryIcon": "images/icon",
+  "CategoryIcon": "images/headset",
   "Software": {
     "MinimumVersion": "7.1"
   },
@@ -25,21 +25,43 @@
     {
       "UUID": "com.galligan.sidetone.maxwell",
       "Name": "Maxwell Sidetone",
-      "Icon": "images/icon",
+      "Icon": "images/headset",
       "Controllers": [
         "Encoder"
       ],
       "Tooltip": "Adjust Maxwell sidetone and show its current level.",
       "States": [
         {
-          "Image": "images/icon"
+          "Image": "images/headset"
         }
       ],
       "Encoder": {
-        "layout": "centered.json",
+        "layout": "$B1",
         "TriggerDescription": {
           "Rotate": "Adjust sidetone"
+        },
+        "Icon": "images/headset"
+      }
+    },
+    {
+      "UUID": "com.galligan.sidetone.astro-a50",
+      "Name": "ASTRO A50 Sidetone (USB)",
+      "Icon": "images/headset",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Tooltip": "Control the ASTRO A50 Gen 5 over USB, one step per click.",
+      "States": [
+        {
+          "Image": "images/headset"
         }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Adjust sidetone"
+        },
+        "Icon": "images/headset"
       }
     }
   ]
